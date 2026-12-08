@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b5e">
+<title>新竹縣國中英語朗讀｜互動練習室</title>
+<style>
+:root{--navy:#173b5e;--blue:#245c86;--teal:#137c80;--gold:#d79a26;--paper:#fffdf8;--ink:#233247;--muted:#64748b;--line:#dce5ec;--pale:#eef5f8;--green:#e7f4ed;--shadow:0 14px 36px rgba(24,55,80,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f8;color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65}
+button,select,a{font:inherit}
+button{cursor:pointer}
+.hero{background:linear-gradient(125deg,#173b5e,#245c86 65%,#247c7d);color:#fff;padding:28px max(20px,calc((100% - 1180px)/2)) 24px}
+.hero-inner{max-width:1180px;margin:0 auto}
+.kicker{font-size:.82rem;letter-spacing:.12em;color:#cfe2ed;font-weight:700}
+h1{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.25;margin:.35rem 0 .55rem}
+.hero p{margin:0;color:#e1edf3;max-width:780px}
+.source-pill{display:inline-flex;margin-top:14px;padding:5px 11px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#e8f2f7;font-size:.84rem}
+.shell{max-width:1180px;margin:22px auto 50px;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.story-nav{display:flex;gap:9px;flex-wrap:wrap;padding:14px;margin-bottom:16px}
+.story-tab{border:1px solid #d6e1e8;background:#f8fbfc;color:#24435e;border-radius:12px;padding:10px 13px;font-size:.93rem;font-weight:700;transition:.15s}
+.story-tab:hover{border-color:#7ba6bf;background:#edf5f8}
+.story-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 5px 12px rgba(23,59,94,.18)}
+.top-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.38fr);gap:16px;margin-bottom:16px}
+.story-intro{padding:22px 24px}
+.story-number{font-size:.78rem;color:var(--teal);font-weight:800;letter-spacing:.1em}
+h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.3;color:var(--navy);margin:.35rem 0 .5rem}
+.theme{margin:0;color:#52687d}
+.summary{margin-top:15px;padding:13px 15px;border-radius:12px;background:#f0f6f8;border-left:4px solid #5a9aa2}
+.summary strong{display:block;color:#24596a;font-size:.86rem;margin-bottom:3px}
+.summary p{margin:0;font-size:.95rem}
+.summary.hidden{display:none}
+.side-note{padding:19px 20px;background:#fdfaf2;border-color:#f0e3c5}
+.side-note h3{margin:0 0 7px;color:#8a621e;font-size:1rem}
+.side-note p{margin:0;font-size:.9rem;color:#665c49}
+.legend{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:11px;font-size:.82rem;color:#5c6570}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-weight:900;font-size:1.05rem}
+.legend .cv{color:#137c80}.legend .vv{color:#c08319}
+.toolbar{padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool-label{font-size:.82rem;color:var(--muted);font-weight:700;margin-right:1px}
+.btn{border:1px solid #cfdae2;background:#fff;color:#29465f;border-radius:10px;padding:9px 12px;font-weight:700;font-size:.9rem}
+.btn:hover{background:#f0f6f8;border-color:#8daebf}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.primary:hover{background:#0e696d}
+.btn.active{background:#e4f1f2;border-color:#75aeb0;color:#11686c}
+.btn.danger{color:#a53e3e;border-color:#edcaca}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.select{border:1px solid #cfdae2;background:#fff;border-radius:10px;padding:8px 10px;color:#29465f;max-width:230px}
+.toolbar .spacer{flex:1}
+.help{font-size:.82rem;color:#708194}
+.reading-card{padding:20px 20px 12px}
+.reading-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px;flex-wrap:wrap}
+.reading-head h3{margin:0;color:var(--navy);font-size:1.08rem}
+.reading-head .small{font-size:.82rem;color:var(--muted)}
+.paragraph{padding:16px 17px;margin:0 0 12px;border:1px solid #e5ebef;border-radius:13px;background:var(--paper);transition:border-color .2s,background .2s,box-shadow .2s}
+.paragraph.speaking{border:2px solid #42a3a0;background:#f2fbfa;box-shadow:0 0 0 3px rgba(19,124,128,.08)}
+.para-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:7px}
+.para-label{font-size:.78rem;font-weight:800;color:#8291a0;letter-spacing:.04em}
+.para-play{font-size:.78rem;padding:5px 9px;border-radius:8px}
+.passage-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.02rem,1.5vw,1.17rem);line-height:2.05;color:#253448;overflow-wrap:anywhere}
+.word{border:0;background:transparent;color:inherit;padding:0;margin:0;font:inherit;line-height:inherit;border-radius:2px;border-bottom:1px dotted rgba(100,116,139,.44);cursor:pointer}
+.word:hover,.word:focus-visible{background:#eaf3fa;color:#124c76;outline:0;border-bottom:1px solid #2b719d}
+.link-cue{display:inline-block;font-family:system-ui,sans-serif;font-size:.76em;font-weight:900;vertical-align:.12em;margin:0 .035em;color:var(--teal);user-select:none}
+.link-cue.vv{color:#c08319}
+.links-hidden .link-cue{display:none}
+.passage-tools{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 4px 4px}
+.status{font-size:.84rem;color:#64748b}
+.record-card{margin-top:16px;padding:18px 20px}
+.record-card h3{margin:0;color:var(--navy);font-size:1.08rem}
+.record-card p{margin:4px 0 12px;color:#66778a;font-size:.88rem}
+.record-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+a.download{color:#16657a;font-weight:700;text-decoration:underline;font-size:.9rem}
+a.download[hidden]{display:none}
+audio{display:block;width:min(100%,420px);height:38px;margin-top:12px}
+.footer{text-align:center;color:#83909c;font-size:.79rem;margin:24px 0 0;padding:0 15px}
+.footer strong{color:#65798a}
+.tipbar{padding:12px 15px;background:#edf4f7;border:1px solid #dce8ed;border-radius:12px;margin-bottom:16px;font-size:.9rem;color:#4e6475}
+.tipbar b{color:#1b6274}
+@media(max-width:820px){.top-grid{grid-template-columns:1fr}.story-intro{padding:19px}.side-note{padding:15px 18px}.toolbar .spacer{display:none}.shell{margin-top:14px}.story-nav{gap:7px}.story-tab{flex:1 1 calc(50% - 7px);text-align:left}}
+@media(max-width:480px){.hero{padding:22px 17px}.shell{padding:0 11px}.story-nav{padding:10px}.story-tab{font-size:.83rem;padding:9px}.toolbar{padding:12px}.btn{font-size:.84rem;padding:8px 10px}.reading-card{padding:15px 12px 10px}.paragraph{padding:13px 12px}.passage-text{line-height:1.95}.record-card{padding:15px}}
+@media print{body{background:#fff}.hero{background:#fff;color:#000;padding:10px 0}.hero p,.source-pill{color:#333}.shell{max-width:none;margin:0;padding:0}.story-nav,.toolbar,.para-play,.record-card,.side-note,.footer{display:none!important}.card{box-shadow:none;border:0}.top-grid{display:block}.summary{display:block!important}.paragraph{break-inside:avoid;border:0;border-bottom:1px solid #ddd}.word{border:0}.link-cue{color:#111!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <div class="kicker">ENGLISH READ-ALOUD PRACTICE</div>
+  <h1>新竹縣國中英語朗讀｜互動練習室</h1>
+  <p>先聽、跟讀，再自己錄音。點擊單字可聽發音；看到「‿」就練習把相鄰字自然連起來。</p>
+  <span class="source-pill">113 學年度新竹縣英語朗讀比賽講稿・國中組</span>
+</div></header>
+<main class="shell">
+  <div class="tipbar"><b>建議練習順序：</b>① 選一篇文章　② 按 0.75x 慢速聽示範　③ 點選不熟的單字　④ 注意「‿」連音　⑤ 用 1.0x 練習並錄音回聽。</div>
+  <nav id="storyNav" class="card story-nav" aria-label="選擇朗讀文章"></nav>
+  <section class="top-grid">
+    <div class="card story-intro">
+      <div class="story-number" id="storyNumber">STORY 1 / 6</div>
+      <h2 id="storyTitle"></h2>
+      <p class="theme" id="storyTheme"></p>
+      <div class="summary" id="summaryBox"><strong>中文故事摘要（非逐字翻譯）</strong><p id="storySummary"></p></div>
+    </div>
+    <aside class="card side-note">
+      <h3>🔗 連音小提醒</h3>
+      <p>連音是讓語流自然銜接，不是把字音刪掉。先慢慢讀清楚，再逐漸加快；有標記的地方可以連起來，但遇到逗點、句點或需要停頓時，仍要依語意停頓。</p>
+      <div class="legend"><span><i class="cv">‿</i> 子音 → 母音</span><span><i class="vv">‿</i> 母音 → 母音</span></div>
+      <p style="margin-top:8px">本頁標記的是常見練習點，實際連讀會受到口音、語速和語意影響，不代表所有可能的連音。</p>
+    </aside>
+  </section>
+  <section class="card toolbar" aria-label="朗讀控制">
+    <span class="tool-label">示範速度</span>
+    <button class="btn active" id="slowBtn" type="button">🐢 0.75x 慢速</button>
+    <button class="btn" id="normalBtn" type="button">🐇 1.0x 正常</button>
+    <span class="tool-label">語音</span>
+    <select class="select" id="voiceSelect" aria-label="選擇英文語音"><option value="">自動選擇英文語音</option></select>
+    <span class="spacer"></span>
+    <button class="btn primary" id="playAllBtn" type="button">▶ 播放本篇全文</button>
+    <button class="btn" id="pauseBtn" type="button">⏸ 暫停</button>
+    <button class="btn danger" id="stopBtn" type="button">⏹ 停止</button>
+    <button class="btn active" id="linkToggleBtn" type="button" aria-pressed="true">隱藏連音</button>
+    <button class="btn active" id="summaryToggleBtn" type="button" aria-pressed="true">隱藏中文摘要</button>
+  </section>
+  <section class="card reading-card">
+    <div class="reading-head">
+      <h3>📖 朗讀內容</h3>
+      <span class="small" id="readingMeta">點擊單字聽發音｜按「朗讀本段」聽整段</span>
+    </div>
+    <div id="passage" class="links-on"></div>
+    <div class="passage-tools"><span class="status" id="linkCount">正在整理朗讀提示…</span><span class="status">提示：點擊任一英文單字可聽單字發音</span></div>
+  </section>
+  <section class="card record-card">
+    <h3>🎙️ 學生自我朗讀錄音</h3>
+    <p>按下錄音後朗讀，再停止並回聽。錄音只留在目前的瀏覽器頁面，不會自動上傳。</p>
+    <div class="record-controls">
+      <button class="btn primary" id="recordBtn" type="button">● 開始錄音</button>
+      <button class="btn" id="clearRecordBtn" type="button" disabled>清除錄音</button>
+      <a class="download" id="downloadLink" href="#" download="english-reading-practice.webm" hidden>下載我的錄音</a>
+      <span class="status" id="recordStatus">尚未錄音</span>
+    </div>
+    <audio id="recordedAudio" controls hidden></audio>
+  </section>
+  <div class="footer">講稿來源：使用者提供之《七年級英語朗讀_朗讀稿.pdf》（113 學年度新竹縣英語朗讀比賽講稿・國中組）。<br><strong>語音由學生裝置的瀏覽器語音合成功能提供；可用聲音依裝置和瀏覽器而異。</strong></div>
+</main>
+<script>
+const STORIES = [{"id": 1, "title": "The Sound of the Silence", "theme": "聆聽城市的聲音，發現寂靜其實存在於聲音之間。", "summary": "Yoshio 一直想找到真正的寂靜。他聽見城市、學校和家中的各種聲音，直到清晨獨自在教室閱讀時，才明白寂靜不是完全沒有聲音，而是藏在聲音與聲音之間。", "paragraphs": ["Yoshio couldn’t wait any longer. He counted, “Three... two... one!” and opened the door. The sounds of the city filled the air around him. Tokyo was full of noises, like music! As he walked, his boots made a squish-squash sound in the puddles, and the rain made tiny tap-tap-tap noises on his umbrella. Yoshio laughed, and hearing his own giggles made him laugh even more. Suddenly, he heard a strange sound. It was high, then low, squeaky, and vibrating. It was amazing! He followed the sound and found a woman tuning her koto, a traditional Japanese instrument. Then, she began to play. The music was twinkling and magical, and it made Yoshio’s ears tingle. When the song ended, Yoshio said, “Sensei, I love sounds, but I’ve never heard a sound like that before!” The koto player smiled and laughed softly, like the wind chime in his mother’s garden.", "“Do you have a favorite sound?” Yoshio asked her.", "“The most beautiful sound,” she said, “is ma—the sound of silence.”", "“Silence?” Yoshio asked. But the koto player only smiled again and went back to playing. Yoshio bowed and left for school, wondering, Where can I find silence?", "On his way to school, he listened carefully. He could hear his boots hitting the pavement, thwack-thwack. At school, there was always noise—children talking, chairs moving, and pencils scratching paper. At recess, he went to the bamboo grove at the edge of the playground. It was the quietest place he knew. But even there, the wind made the bamboo stalks knock together with a takeh-takeh-takeh sound. The leaves whispered swish-swish as the wind blew through them. It was beautiful, but it wasn’t silence.", "After school, Yoshio walked home, listening hard. He heard buses honking, the whoosh of bullet trains, and the beep-beep-beep of traffic lights. But there was no silence. At dinner, chopsticks clicked, and everyone made noises as they ate. In the bath, even his toes splashed in the water, and drops of water dripped off his nose with a soft drip-drip-drip. Yoshio thought, Silence isn’t here either.", "That night, Yoshio stayed up late, trying to find silence while his family slept. But his eyes became heavy, and soon he fell asleep. The next morning, Yoshio woke to the sound of the neighbor’s dog barking. “Oh no!” he said. “I missed silence again!”", "He left for school early. The streets were quiet. As he opened the school gate, it creaked softly. Inside, the building was empty. Yoshio changed into his indoor shoes and listened to the shuffle-shuffle sound they made on the shiny floor. He sat at his desk, opened a book, and started to read. Slowly, he forgot about everything around him. Then, suddenly, he heard it. No footsteps. No talking. No buses or bamboo. Not even his own breath. Everything felt still and calm. It was silence.", "In that moment, Yoshio felt peaceful, like sitting in a quiet garden after snow or lying under the warm sun. He realized something amazing: silence was always there. It was in the spaces between the sounds—between the thump-thump of his boots, in the pause after the wind stopped blowing, after the family meal, when the bathwater settled, and before the koto music started or after it ended.", "Silence wasn’t loud or obvious, but it was everywhere. Yoshio smiled as he finally understood what the koto player had meant. Ma—silence—was always with him. He just had to listen carefully to find it."]}, {"id": 2, "title": "Why the Evergreen Trees Keep Their Leaves in Winter", "theme": "善良與互助，讓冬天也留下溫暖。", "summary": "一隻翅膀受傷的小鳥找樹木過冬，白樺、橡樹和柳樹都拒絕了牠。雲杉、松樹和杜松願意幫助牠。北風想吹落所有樹葉，霜王卻讓善待小鳥的樹保留葉子。", "paragraphs": ["One day, a long, long time ago, it was very cold; winter was coming. And all the birds flew away to the warm south, to wait for the spring. But one little bird had a broken wing and could not fly. He did not know what to do. He looked all round, to see if there was any place where he could keep warm. And he saw the trees of the great forest.", "“Perhaps the trees will keep me warm through the winter,” he said. So, he went to the edge of the forest, hopping and fluttering with his broken wing. The first tree he came to was a slim silver birch. “Beautiful birch-tree,” he said, “will you let me live in your warm branches until the springtime comes?”", "“Dear me!” said the birch-tree, “what a thing to ask! I have to take care of my own leaves through the winter; that is enough for me. Go away.”", "The little bird hopped and fluttered with his broken wing until he came to the next tree. It was a great, big oak-tree.", "“O big oak-tree,” said the little bird, “will you let me live in your warm branches until the springtime comes?” “Dear me,” said the oak-tree, “what a thing to ask! If you stay in my branches all winter you will be eating my acorns. Go away.”", "So, the little bird hopped and fluttered with his broken wing till he came to the willow-tree by the edge of the brook.", "“O beautiful willow-tree,” said the little bird, “will you let me live in your warm branches until the springtime comes?”", "“No, indeed,” said the willow-tree; “I never speak to strangers. Go away.” The poor little bird did not know where to go; but he hopped and fluttered along with his broken wing. Presently the spruce-tree saw him, and said, “Where are you going, little bird?”", "“I do not know,” said the bird; “the trees will not let me live with them, and my wing is broken so that I cannot fly.”", "“You may live on one of my branches,” said the spruce; “here is the warmest one of all.”", "“But may I stay all winter?”", "“Yes,” said the spruce; “I shall like to have you.”", "The pine-tree stood beside the spruce, and when he saw the little bird hopping and fluttering with his broken wing, he said, “My branches are not very warm, but I can keep the wind off because I am big and strong.”", "So, the little bird fluttered up into the warm branch of the spruce, and the pine-tree kept the wind off his house; then the juniper-tree saw what was going on, and said that she would give the little bird his dinner all the winter, from her branches. Juniper berries are very good for little birds.", "The little bird was very comfortable in his warm nest sheltered from the wind, with juniper berries to eat.", "The trees at the edge of the forest remarked upon it to each other: “I wouldn’t take care of a strange bird,” said the birch. “I wouldn’t risk my acorns,” said the oak. “I would not speak to strangers,” said the willow. And the three trees stood up very tall and proud.", "That night the North Wind came to the woods to play. He puffed at the leaves with his icy breath, and every leaf he touched fell to the ground. He wanted to touch every leaf in the forest, for he loved to see the trees bare.", "“May I touch every leaf?” he said to his father, the Frost King. “No,” said the Frost King, “the trees which were kind to the bird with the broken wing may keep their leaves.”", "So North Wind had to leave them alone, and the spruce, the pine, and the juniper-tree kept their leaves through all the winter. And they have done so ever since."]}, {"id": 3, "title": "Tom Thumb", "theme": "機智、勇氣與家人之間的愛。", "summary": "Tom Thumb 雖然只有拇指般大小，卻十分聰明。他遇到陌生人、強盜和危險動物時，都靠機智脫困，最後平安回到父母身邊。", "paragraphs": ["Once upon a time, there was a poor man and woman who longed for a child. One evening, as they sat on their porch and saw a falling star, they wished for a baby, no matter how small. To their amazement, seven months later, they had a child no bigger than a thumb. They named him Tom Thumb and loved him deeply.", "Though Tom stayed tiny, he was clever, quick, and determined to help his parents. One day, he begged his father to let him guide their horse to the field. “I can sit in the horse’s ear and give directions,” he said. His father, trusting his son’s wit, agreed. While Tom rode in the horse’s ear, two strangers spotted him and were astonished by his size. They offered to buy Tom, promising the father a great sum of money. At first, the father refused, but Tom whispered, “Father, take the money. You and Mother will have a better life, and I promise to find my way back to you.” Reluctantly, the father agreed, and the strangers took Tom.", "On their journey, Tom escaped when the men stopped for lunch. He climbed down from their hat and hid in a mouse-hole, calling out to them mockingly, “Go on without me!” Frustrated, the men left. Free again, Tom wandered through the woods and came across robbers plotting to break into a pastor’s house. Using his size as an advantage, Tom offered to help, saying, “I’m so small I can sneak in and hand things out to you.” The robbers agreed and let him enter.", "Inside the house, instead of stealing, Tom created a ruckus, shouting loudly and waking the maids. The frightened robbers fled, leaving Tom safe. Exhausted, he found a pile of hay to sleep in, but the next morning, he was swallowed by a cow grazing nearby. Trapped in the cow’s stomach, Tom cried for help. The pastor, hearing the strange voice, believed the cow was cursed and killed it. The cow’s stomach, with Tom inside, was thrown into a pile of trash.", "Before Tom could crawl out, a hungry wolf came by and swallowed the stomach whole. Though frightened, Tom quickly devised a plan. From inside the wolf, he promised to guide it to a house filled with delicious food—his parents’ home. The wolf followed Tom’s directions and entered the house’s kitchen. The noise woke Tom’s father, who grabbed an axe. Just before he killed the wolf, Tom shouted from inside, “Father, I’m in here! Be careful!”", "Tom’s father killed the wolf and carefully cut it open, freeing his son. Overjoyed to be reunited, his parents promised never to sell him again, no matter the offer. From that day forward, they lived happily ever after, cherishing their clever, thumb-sized son."]}, {"id": 4, "title": "The Girl Who Dreamed of Baseball", "theme": "堅持夢想，勇敢突破別人設下的限制。", "summary": "Marcenia Lyle 熱愛棒球，卻因為是女孩而被拒絕加入訓練營。她用實力證明自己，最後獲得機會。故事結尾指出，她長大後成為 Toni Stone，是第一位打職業棒球的女性。", "paragraphs": ["Marcenia Lyle loved baseball more than anything. She adored the feel of the dusty field, the sting of a ball slamming into her glove, and the thrill of tagging out runners. She dreamed of playing professionally, even though girls weren’t supposed to have such ambitions.", "At home, her love of baseball puzzled her parents. “I wish I knew why you liked baseball so much,” Mama said one evening as she washed dirt from Marcenia’s hair. “Playing with dolls is fun too.” “Not as much fun as baseball,” Marcenia replied.", "Her father, Papa, also didn’t understand. “What did you learn in school today?” he asked.", "“Some history,” Marcenia said, then quickly shared details of her team’s victory after school. Her face lit up as she recounted how they’d won the game.", "Papa shook his head. “And you ripped another dress,” he said. He kissed her cheek and left her to dream of baseball beneath the moonlight.", "In the kitchen, she overheard her parents’ conversation. “She thinks she’ll be a ballplayer,” Papa said. “Girls don’t grow up to do that. She’ll end up a teacher, nurse, or maid.”", "“I just want her to be happy,” Mama said softly.", "Clutching her pillow, Marcenia made a promise to herself. “I’ll show them,” she whispered. “Tomorrow, I’m going to score three runs and hit a home run.”", "The next day, the field buzzed with excitement. A man sat in the bleachers, watching the game. Harold whispered to Marcenia, “That’s Gabby Street! He’s running a baseball camp this summer.”", "Marcenia’s heart leapt. Gabby Street, the manager of the St. Louis Cardinals, was a legend. “What’s the camp for?” she asked. “He’s looking for kids to train,” Harold said. “And it’s free!” “All you need is a glove and cleats,” Clarence added.", "Marcenia couldn’t wait to prove herself. She played her heart out, scoring three runs and hitting a home run. After the game, Mr. Street spoke to the players.", "“I’ve seen some good ball today,” he said. “Who wants to join my camp?”", "Every hand shot up, including Marcenia’s. Mr. Street shook each hand, but when he got to Marcenia, he hesitated. “You’ve got a good arm, little miss, and you run fast. But I don’t take girls in my camp.”", "The words stung, but Marcenia didn’t give up. Day after day, she played with determination, asking Mr. Street to reconsider. Day after day, he refused.", "Then, during a tied game, Marcenia decided to take a bold chance. Standing on third base, she waited for the pitcher to throw the ball. At the perfect moment, she launched into motion, sprinting for home. The catcher caught the ball and ran toward her, but Marcenia doubled back toward third, then turned and bolted for home again. Sliding low, she reached the plate just as the ball sailed past her. Safe!", "Her teammates cheered as Marcenia faced Mr. Street. “I’m a baseball player,” she said. “I want to learn to play this game as well as I can. May I come to your camp?”", "Mr. Street smiled. “If you can steal home, you can do anything,” he said. “You can come—as long as you have your own equipment.” Overjoyed, Marcenia ran home to tell her parents. But Papa was unmoved. “You’ll need cleats, and we can’t afford them,” he said.", "Marcenia’s heart sank. That night, she gazed at the bright moon, round like a baseball, and wondered if her dream was out of reach. The next day, she told Mr. Street she couldn’t come to camp. “I don’t have cleats,” she said quietly.", "Mr. Street nodded but later handed her a pair of cleats. “You’re a good ballplayer,” he said.", "When Papa saw her wearing the scuffed shoes, he sighed. “We can’t give them back now,” he said with a smile. “I’ll take you to that camp.”", "Marcenia threw her arms around him, her heart bursting with joy. She was finally on her way to becoming a real baseball player.", "This isn’t just a story—it’s history. Marcenia Lyle grew up to be Toni Stone, the first woman to play professional baseball. Her determination reminds us that no dream is too big to chase."]}, {"id": 5, "title": "The Frog Prince", "theme": "守信、責任與善意。", "summary": "公主為了拿回金球，答應青蛙讓牠一起生活、吃飯和睡覺。國王提醒她要遵守承諾。後來青蛙變回王子，並向公主說明自己受到的魔法詛咒。", "paragraphs": ["One summer evening, a young princess was playing in the park with her favorite golden ball, tossing it high into the air. But one throw sent the ball into a nearby lake with a loud splash. Devastated, the princess wept, fearing how upset her father would be since the ball was a precious gift from him. “I’d give anything to get it back!” she cried.", "Hearing her distress, a frog emerged from the water and offered to retrieve the ball. “I’ll help you,” he said, “but in return, you must let me live with you, eat from your plate, and sleep in your bed.” Though repulsed by the idea, the princess thought the frog couldn’t possibly follow through. “Of course, I promise,” she said, and the frog dove into the lake. He soon returned with her golden ball, rolling it toward her. Overjoyed, the princess grabbed the ball and ran back to the castle, ignoring the frog’s calls to take him with her.", "The next day, during dinner with her family, there was a gentle knock at the door. To her shock, it was the frog. She slammed the door and returned to the table, visibly upset. When her father asked what was wrong, she reluctantly confessed what had happened at the lake and the promise she had made. “A princess must never break her promises,” the king said sternly. “Let him in.”", "The princess obeyed, and the frog joined them at the table, making unpleasant tapping and splashing sounds as he moved. He asked to sit on a chair, then demanded to eat from her golden plate. Disgusted but bound by her promise, the princess complied. After dinner, the frog declared he was tired and asked to sleep in her bed. Horrified, she protested, but her father insisted she honor her word. The princess carried the frog to her chamber and placed him on a pillow next to hers. The next morning, she woke to find him gone and sighed with relief, thinking it was all over.", "That evening, the frog returned, knocking gently on her door again. Begrudgingly, she let him in, repeating the routine of dining together and sharing her bed. The same thing happened the third night, but this time, the princess fell asleep plotting ways to get rid of him. When she woke the next morning, the frog was gone—but in his place stood a handsome prince with kind, brown eyes.", "The prince explained that he had been cursed by a spiteful fairy and transformed into a frog. The spell could only be broken by a princess who allowed him to live with her, eat from her plate, and sleep in her bed. “Thanks to your kindness, the curse is lifted,” he said gratefully. “Now, I ask for your hand in marriage. Will you join me in my father’s kingdom?”", "Moved by his story and newfound charm, the princess agreed. Her father gave her a fine horse, and she and the prince rode together to his castle, where they married and lived happily ever after."]}, {"id": 6, "title": "Jack and The Beanstalk", "theme": "勇於冒險、運用機智，也要承擔選擇的後果。", "summary": "Jack 用一頭牛換了魔豆，魔豆長成通往天空的巨大豆莖。他三次前往巨人的家，先後帶回金幣、會生金蛋的母雞和魔法豎琴，最後砍倒豆莖，讓自己和母親過上富裕生活。", "paragraphs": ["Once upon a time there lived a poor widow and her son Jack. One day, Jack’s mother told him to sell their only cow. Jack went to the market and on the way, he met a man who wanted to buy his cow. Jack asked, “What will you give me in return for my cow?” The man answered, “I will give you five magic beans!” Jack took the magic beans and gave the man the cow. But when he reached home, Jack’s mother was very angry. She said, “You fool! He took away your cow and gave you some beans!” She threw the beans out of the window. Jack was very sad and went to sleep without dinner.", "The next day, when Jack woke up in the morning and looked out of the window, he saw that a huge beanstalk had grown from his magic beans! He climbed up the beanstalk and reached a kingdom in the sky. There lived a giant and his wife. Jack went inside the house and found the giant’s wife in the kitchen. Jack said, “Could you please give me something to eat? I am so hungry!” The kind wife gave him bread and some milk.", "While he was eating, the giant came home. The giant was very big and looked very fearsome. Jack was terrified and went and hid inside. The giant cried, “Fee-fi-fo-fum, I smell the blood of an Englishman. Be he alive, or be he dead, I’ll grind his bones to make my bread!”", "The wife said, “There is no boy in here!” So, the giant ate his food and then went to his room. He took out his sacks of gold coins, counted them and kept them aside. Then he went to sleep. In the night, Jack crept out of his hiding place, took one sack of gold coins and climbed down the beanstalk. At home, he gave the coins to his mother. His mother was very happy and they lived well for some time.", "Jack climbed the beanstalk and went to the giant’s house again. Once again, Jack asked the giant’s wife for food, but while he was eating the giant returned. Jack leapt up in fright and went and hid under the bed. The giant cried, “Fee-fi-fo-fum, I smell the blood of an Englishman. Be he alive, or be he dead, I’ll grind his bones to make my bread!” The wife said, “There is no boy in here!” The giant ate his food and went to his room. There, he took out a hen. He shouted, “Lay!” and the hen laid a golden egg. When the giant fell asleep, Jack took the hen and climbed down the beanstalk. Jack’s mother was very happy with him.", "After some days, Jack once again climbed the beanstalk and went to the giant’s castle. For the third time, Jack met the giant’s wife and asked for some food. Once again, the giant’s wife gave him bread and milk. But while Jack was eating, the giant came home.", "“Fee-fi-fo-fum, I smell the blood of an Englishman. Be he alive, or be he dead, I’ll grind his bones to make my bread!” cried the giant.", "“Don’t be silly! There is no boy in here!” said his wife. The giant had a magical harp that could play beautiful songs. While the giant slept, Jack took the harp and was about to leave. Suddenly, the magic harp cried, “Help master! A boy is stealing me!” The giant woke up and saw Jack with the harp. Furious, he ran after Jack. But Jack was too fast for him. He ran down the beanstalk and reached home. The giant followed him down. Jack quickly ran inside his house and fetched an axe. He began to chop the beanstalk. The giant fell and died. Jack and his mother were now very rich and they lived happily ever after."]}];
+let currentStory = 0;
+let speechRate = 0.75;
+let playbackToken = 0;
+let recording = null;
+let recordingStream = null;
+let recordingUrl = null;
+let voices = [];
+
+const $ = (id) => document.getElementById(id);
+const nav = $('storyNav');
+const passage = $('passage');
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+function cleanWord(word){ return word.replace(/^[“”"'‘’(\[]+|[”"'’‘’),.!?:;\]—]+$/g, ''); }
+function initialIsVowelSound(word){
+  const w = word.toLowerCase().replace(/^[“”"'‘’(\[]+/, '');
+  if (/^(one|once|ones|only?\s?one|use|used|user|usual|usually|unit|united|university|unique|uniform|universe|union|European|Europe|euro|ewe|you|your|yours|young|year|yesterday|yet|yes|yeah|yell|yellow|yoga|youth|who|whom|whose|whole|whose|what|when|where|which|why|while|whether|white|whenever|whatever|wherever|we|will|would|was|were|want|work|well|with|without|wood|wind|winter|wonder|woman|women)\b/.test(w)) return false;
+  if (/^(honest|honestly|honor|honour|hour|hourly|heir|heirloom|herb)\b/.test(w)) return true;
+  return /^[aeiou]/.test(w);
+}
+function finalIsVowelSound(word){
+  const w = word.toLowerCase().replace(/[’']s$/, '').replace(/[’']re$/, '');
+  if (/^(the|he|she|we|me|be|maybe|I|my|by|why|they|day|say|may|way|play|stay|away|today|go|so|no|do|to|too|who|you|through|new|few|blue|true|shoe|see|tree|free|agree|hi|hello)$/.test(w)) return true;
+  if (/[aeiouy]$/.test(w) && !/e$/.test(w)) return true;
+  if (/e$/.test(w) && !/^(the|he|she|we|me|be|maybe)$/.test(w)) return false;
+  return false;
+}
+function shouldLink(previous, next){
+  const a = cleanWord(previous).replace(/[^\p{L}'’]/gu, '');
+  const b = cleanWord(next).replace(/[^\p{L}'’]/gu, '');
+  if (!a || !b || !initialIsVowelSound(b)) return null;
+  if (finalIsVowelSound(a)) return 'vv';
+  const lower = a.toLowerCase();
+  // Silent-e words still end in a consonant sound; a few high-frequency words are vowel-final.
+  if (/\b(the|he|she|we|me|be|maybe)$/.test(lower)) return 'vv';
+  if (/[bcdfgjklmnpqrstvxyz]$/.test(lower)) return 'cv';
+  if (/e$/.test(lower) && !/^(the|he|she|we|me|be|maybe)$/.test(lower)) return 'cv';
+  return null;
+}
+function tokenise(text){ return [...text.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*(?:-[\p{L}\p{N}]+)?|\s+|[^\s]/gu)].map(m=>m[0]); }
+function renderLinkedText(container, text){
+  const tokens = tokenise(text);
+  let count = 0;
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i];
+    if(/^\s+$/.test(t)) { container.append(document.createTextNode(t)); continue; }
+    if(/^[\p{L}\p{N}]/u.test(t)){
+      const word=document.createElement('button');
+      word.type='button'; word.className='word'; word.textContent=t;
+      word.title='點擊聽單字發音'; word.setAttribute('aria-label',`聽 ${t} 的發音`);
+      word.addEventListener('click',()=>speakWord(cleanWord(t)));
+      container.append(word);
+      const whitespace = tokens[i+1];
+      const nextWord = tokens[i+2];
+      if(whitespace && /^\s+$/.test(whitespace) && nextWord && /^[\p{L}\p{N}]/u.test(nextWord)){
+        const kind=shouldLink(t,nextWord);
+        if(kind){
+          const cue=document.createElement('span'); cue.className=`link-cue ${kind}`; cue.textContent='‿';
+          cue.title=kind==='cv'?'子音接到下一個母音：連起來讀，不要漏掉字尾音':'母音接母音：自然滑順銜接，可帶輕微過渡音';
+          cue.setAttribute('aria-label',cue.title);
+          container.append(cue);
+          i++; count++;
+        }
+      }
+    } else {
+      container.append(document.createTextNode(t));
+    }
+  }
+  return count;
+}
+function buildNav(){
+  nav.innerHTML='';
+  STORIES.forEach((story,index)=>{
+    const btn=document.createElement('button'); btn.type='button'; btn.className='story-tab'+(index===currentStory?' active':'');
+    btn.textContent=`${story.id}. ${story.title}`;
+    btn.addEventListener('click',()=>{stopSpeech();currentStory=index;renderStory();});
+    nav.append(btn);
+  });
+}
+function renderStory(){
+  const story=STORIES[currentStory];
+  $('storyNumber').textContent=`STORY ${story.id} / ${STORIES.length}`;
+  $('storyTitle').textContent=story.title;
+  $('storyTheme').textContent='主題：'+story.theme;
+  $('storySummary').textContent=story.summary;
+  $('readingMeta').textContent=`共 ${story.paragraphs.length} 段｜點擊單字聽發音｜按「朗讀本段」聽整段`;
+  passage.innerHTML='';
+  let totalLinks=0;
+  story.paragraphs.forEach((text,index)=>{
+    const card=document.createElement('article'); card.className='paragraph'; card.dataset.index=index;
+    const head=document.createElement('div'); head.className='para-head';
+    const label=document.createElement('span'); label.className='para-label'; label.textContent=`PARAGRAPH ${index+1}`;
+    const play=document.createElement('button'); play.type='button'; play.className='btn para-play'; play.textContent='🔊 朗讀本段';
+    play.addEventListener('click',()=>playParagraph(index));
+    head.append(label,play);
+    const body=document.createElement('div'); body.className='passage-text';
+    totalLinks+=renderLinkedText(body,text);
+    card.append(head,body); passage.append(card);
+  });
+  $('linkCount').textContent=`本篇已標示 ${totalLinks} 個常見連音練習點（‿）`;
+  buildNav();
+  passage.classList.toggle('links-hidden',!$('linkToggleBtn').classList.contains('active'));
+  $('summaryBox').classList.toggle('hidden',!$('summaryToggleBtn').classList.contains('active'));
+}
+function activeCard(index){
+  document.querySelectorAll('.paragraph').forEach(el=>el.classList.remove('speaking'));
+  const el=passage.querySelector(`.paragraph[data-index="${index}"]`);
+  if(el){el.classList.add('speaking');el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function selectedVoice(){
+  const value=$('voiceSelect').value;
+  if(value) return voices.find(v=>v.name===value) || null;
+  return voices.find(v=>v.lang==='en-US') || voices.find(v=>v.lang.startsWith('en-US')) || voices.find(v=>v.lang.startsWith('en')) || null;
+}
+function speakText(text, card){
+  if(!synth){$('linkCount').textContent='此瀏覽器不支援語音合成，請改用新版 Chrome、Edge 或 Safari。';return;}
+  playbackToken++;
+  const token=playbackToken;
+  synth.cancel();
+  document.querySelectorAll('.paragraph').forEach(el=>el.classList.remove('speaking'));
+  const utter=new SpeechSynthesisUtterance(text);
+  const voice=selectedVoice();
+  utter.lang=voice?.lang || 'en-US';
+  if(voice) utter.voice=voice;
+  utter.rate=speechRate;
+  utter.pitch=1;
+  utter.onstart=()=>{if(token===playbackToken && card)activeCard(Number(card.dataset.index));};
+  utter.onend=()=>{if(token===playbackToken && card)card.classList.remove('speaking');};
+  utter.onerror=()=>{if(token===playbackToken && card)card.classList.remove('speaking');};
+  synth.speak(utter);
+}
+function speakWord(word){
+  if(!word) return;
+  speakText(word,null);
+}
+function playParagraph(index){
+  const story=STORIES[currentStory];
+  const card=passage.querySelector(`.paragraph[data-index="${index}"]`);
+  if(card) speakText(story.paragraphs[index],card);
+}
+function playAll(){
+  if(!synth){$('linkCount').textContent='此瀏覽器不支援語音合成，請改用新版 Chrome、Edge 或 Safari。';return;}
+  playbackToken++;
+  const token=playbackToken;
+  synth.cancel();
+  const paragraphs=STORIES[currentStory].paragraphs;
+  let i=0;
+  const next=()=>{
+    if(token!==playbackToken) return;
+    if(i>=paragraphs.length){document.querySelectorAll('.paragraph').forEach(el=>el.classList.remove('speaking'));return;}
+    const index=i++;
+    const card=passage.querySelector(`.paragraph[data-index="${index}"]`);
+    const utter=new SpeechSynthesisUtterance(paragraphs[index]);
+    const voice=selectedVoice(); utter.lang=voice?.lang || 'en-US'; if(voice)utter.voice=voice;
+    utter.rate=speechRate; utter.pitch=1;
+    utter.onstart=()=>{if(token===playbackToken)activeCard(index);};
+    utter.onend=()=>{if(token===playbackToken){card?.classList.remove('speaking');next();}};
+    utter.onerror=()=>{if(token===playbackToken)next();};
+    synth.speak(utter);
+  };
+  next();
+}
+function stopSpeech(){
+  playbackToken++;
+  if(synth) synth.cancel();
+  document.querySelectorAll('.paragraph').forEach(el=>el.classList.remove('speaking'));
+}
+function loadVoices(){
+  if(!synth) return;
+  voices=synth.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith('en'));
+  const select=$('voiceSelect'); const previous=select.value;
+  select.innerHTML='<option value="">自動選擇英文語音</option>';
+  voices.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=`${v.name} (${v.lang})`;select.append(option);});
+  if(voices.some(v=>v.name===previous)) select.value=previous;
+}
+
+$('slowBtn').addEventListener('click',()=>{speechRate=.75;$('slowBtn').classList.add('active');$('normalBtn').classList.remove('active');});
+$('normalBtn').addEventListener('click',()=>{speechRate=1;$('normalBtn').classList.add('active');$('slowBtn').classList.remove('active');});
+$('playAllBtn').addEventListener('click',playAll);
+$('pauseBtn').addEventListener('click',()=>{if(!synth)return;if(synth.paused){synth.resume();$('pauseBtn').textContent='⏸ 暫停';}else if(synth.speaking){synth.pause();$('pauseBtn').textContent='▶ 繼續';}});
+$('stopBtn').addEventListener('click',()=>{stopSpeech();$('pauseBtn').textContent='⏸ 暫停';});
+$('voiceSelect').addEventListener('change',()=>{if(synth && synth.speaking)playAll();});
+$('linkToggleBtn').addEventListener('click',()=>{
+  const btn=$('linkToggleBtn');btn.classList.toggle('active');const on=btn.classList.contains('active');
+  btn.textContent=on?'隱藏連音':'顯示連音';btn.setAttribute('aria-pressed',String(on));passage.classList.toggle('links-hidden',!on);
+});
+$('summaryToggleBtn').addEventListener('click',()=>{
+  const btn=$('summaryToggleBtn');btn.classList.toggle('active');const on=btn.classList.contains('active');
+  btn.textContent=on?'隱藏中文摘要':'顯示中文摘要';btn.setAttribute('aria-pressed',String(on));$('summaryBox').classList.toggle('hidden',!on);
+});
+
+// Local microphone recording: the recording is not uploaded anywhere.
+$('recordBtn').addEventListener('click',async()=>{
+  if(recording && recording.state==='recording'){
+    recording.stop();$('recordBtn').disabled=true;$('recordStatus').textContent='正在整理錄音…';return;
+  }
+  try{
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){
+      $('recordStatus').textContent='目前瀏覽器不支援錄音。請使用新版 Chrome／Edge／Safari，並以 HTTPS 網址開啟。';return;
+    }
+    recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[];
+    const mimeType=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':(MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'');
+    recording=new MediaRecorder(recordingStream,mimeType?{mimeType}:undefined);
+    recording.ondataavailable=(event)=>{if(event.data && event.data.size)chunks.push(event.data);};
+    recording.onstop=()=>{
+      const blob=new Blob(chunks,{type:recording.mimeType||'audio/webm'});
+      if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+      recordingUrl=URL.createObjectURL(blob);
+      $('recordedAudio').src=recordingUrl;$('recordedAudio').hidden=false;
+      $('downloadLink').href=recordingUrl;$('downloadLink').hidden=false;
+      $('clearRecordBtn').disabled=false;$('recordBtn').disabled=false;$('recordBtn').textContent='● 重新錄音';
+      $('recordStatus').textContent='錄音完成，可以回聽或下載。';
+      recordingStream?.getTracks().forEach(track=>track.stop());recordingStream=null;
+    };
+    recording.start();$('recordBtn').textContent='■ 停止錄音';$('recordStatus').textContent='錄音中…請開始朗讀。';
+  }catch(err){
+    $('recordStatus').textContent=err?.name==='NotAllowedError'?'麥克風權限未開啟，請允許此網頁使用麥克風。':'無法啟動錄音；請確認使用 HTTPS 網址並檢查麥克風。';
+  }
+});
+$('clearRecordBtn').addEventListener('click',()=>{
+  $('recordedAudio').pause();$('recordedAudio').removeAttribute('src');$('recordedAudio').hidden=true;
+  $('downloadLink').hidden=true;$('clearRecordBtn').disabled=true;$('recordBtn').textContent='● 開始錄音';$('recordStatus').textContent='錄音已清除。';
+  if(recordingUrl){URL.revokeObjectURL(recordingUrl);recordingUrl=null;}
+});
+
+if(synth){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices);window.speechSynthesis.onvoiceschanged=loadVoices;}
+renderStory();
+</script>
+</body>
+</html>
